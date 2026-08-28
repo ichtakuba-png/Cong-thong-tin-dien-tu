@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#b40000">
+<title>Cổng Thông Tin Điện Tử</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --red:#b40000;
+ --red2:#8d0000;
+ --gold:#f2c14e;
+ --blue:#07569b;
+ --bg:#f3f5f8;
+ --text:#20242a;
+ --muted:#6d7480;
+ --card:#fff;
+ --border:#e5e7eb;
+}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+/* TOP */
+.top{
+ background:#fafafa;
+ border-bottom:1px solid #ddd;
+ font-size:13px;
+}
+.top-inner{
+ max-width:1200px;
+ margin:auto;
+ padding:8px 18px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+.top-right{color:#555}
+
+/* HEADER */
+.header{
+ background:linear-gradient(135deg,var(--red),#c90000);
+ color:white;
+ box-shadow:0 3px 12px #0002;
+}
+.header-inner{
+ max-width:1200px;
+ margin:auto;
+ padding:18px;
+ display:flex;
+ align-items:center;
+ gap:18px;
+}
+.logo{
+ width:64px;height:64px;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ background:#a00000;
+ box-shadow:0 0 0 5px #ffffff18;
+}
+.brand h1{
+ font-size:24px;
+ text-transform:uppercase;
+ letter-spacing:.4px;
+}
+.brand p{
+ margin-top:6px;
+ font-size:14px;
+ opacity:.9;
+}
+
+/* NAV */
+.nav{
+ background:#870000;
+ color:white;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+.nav-inner{
+ max-width:1200px;
+ margin:auto;
+ display:flex;
+ overflow:auto;
+}
+.nav a{
+ padding:15px 17px;
+ white-space:nowrap;
+ font-size:14px;
+ font-weight:bold;
+}
+.nav a:hover,.nav a.active{
+ background:#650000;
+ color:#ffd866;
+}
+
+/* HERO */
+.hero{
+ background:
+ linear-gradient(90deg,#0009,#0001),
+ linear-gradient(135deg,#a90000,#d31919);
+ color:white;
+}
+.hero-inner{
+ max-width:1200px;
+ margin:auto;
+ padding:48px 18px;
+}
+.badge{
+ display:inline-block;
+ padding:7px 12px;
+ background:#ffffff18;
+ border:1px solid #ffffff55;
+ border-radius:20px;
+ font-size:12px;
+}
+.hero h2{
+ font-size:36px;
+ margin:18px 0 10px;
+}
+.hero p{
+ max-width:720px;
+ line-height:1.7;
+ opacity:.92;
+}
+.search{
+ margin-top:25px;
+ display:flex;
+ max-width:760px;
+ background:white;
+ padding:6px;
+ border-radius:10px;
+ box-shadow:0 10px 30px #0003;
+}
+.search input{
+ flex:1;
+ border:0;
+ outline:0;
+ padding:14px;
+ min-width:0;
+}
+.search button{
+ border:0;
+ background:var(--red);
+ color:white;
+ padding:0 22px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+/* MAIN */
+.container{
+ max-width:1200px;
+ margin:30px auto;
+ padding:0 18px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:2fr 1fr;
+ gap:22px;
+}
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ box-shadow:0 3px 15px #0000000b;
+ overflow:hidden;
+}
+.card-head{
+ padding:17px 20px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.card-head h3{
+ font-size:18px;
+}
+.card-head h3::before{
+ content:"";
+ display:inline-block;
+ width:4px;height:20px;
+ background:var(--red);
+ margin-right:10px;
+ vertical-align:-4px;
+}
+.card-body{padding:20px}
+
+/* SERVICES */
+.services{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+.service{
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:18px;
+ cursor:pointer;
+ transition:.2s;
+ background:#fff;
+}
+.service:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 20px #0001;
+ border-color:#c9c9c9;
+}
+.icon{
+ width:45px;height:45px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:10px;
+ background:#fff0f0;
+ font-size:23px;
+ margin-bottom:12px;
+}
+.service h4{margin-bottom:6px}
+.service p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+}
+
+/* NEWS */
+.news{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+}
+.news-item{
+ padding-bottom:14px;
+ border-bottom:1px solid var(--border);
+}
+.news-item:last-child{border:0}
+.news-item b{
+ display:block;
+ margin-bottom:5px;
+ line-height:1.45;
+}
+.date{
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* SIDEBAR */
+.stat{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat-box{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:9px;
+}
+.stat-box strong{
+ display:block;
+ font-size:22px;
+ color:var(--red);
+ margin-bottom:4px;
+}
+.stat-box span{
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* QUICK */
+.quick{
+ display:flex;
+ flex-direction:column;
+}
+.quick button{
+ border:0;
+ border-bottom:1px solid var(--border);
+ background:white;
+ text-align:left;
+ padding:15px;
+ cursor:pointer;
+}
+.quick button:hover{background:#fafafa;color:var(--red)}
+
+/* MODAL */
+.modal{
+ position:fixed;
+ inset:0;
+ background:#0008;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:100;
+ padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:white;
+ width:min(600px,100%);
+ max-height:90vh;
+ overflow:auto;
+ border-radius:14px;
+ box-shadow:0 20px 60px #0005;
+}
+.modal-head{
+ padding:18px 20px;
+ background:var(--red);
+ color:white;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.close{
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:25px;
+ cursor:pointer;
+}
+.form{
+ padding:22px;
+}
+.form label{
+ display:block;
+ font-weight:bold;
+ margin:13px 0 7px;
+ font-size:14px;
+}
+.form input,.form select{
+ width:100%;
+ padding:12px;
+ border:1px solid #d8dce2;
+ border-radius:8px;
+ outline:none;
+}
+.form input:focus,.form select:focus{
+ border-color:var(--red);
+}
+.primary{
+ margin-top:18px;
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ background:var(--red);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.notice{
+ margin-top:14px;
+ padding:12px;
+ border-radius:8px;
+ background:#fff8e1;
+ border:1px solid #f3df9b;
+ color:#6c5400;
+ font-size:13px;
+ line-height:1.5;
+}
+
+/* FOOTER */
+footer{
+ margin-top:40px;
+ background:#24272b;
+ color:#ddd;
+}
+.footer-inner{
+ max-width:1200px;
+ margin:auto;
+ padding:32px 18px;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:30px;
+}
+footer h3{color:white;margin-bottom:12px}
+footer p,footer li{
+ font-size:13px;
+ line-height:1.8;
+ color:#bbb;
+}
+footer ul{list-style:none}
+.copyright{
+ border-top:1px solid #ffffff18;
+ text-align:center;
+ padding:15px;
+ font-size:12px;
+ color:#999;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .grid{grid-template-columns:1fr}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .footer-inner{grid-template-columns:1fr}
+ .hero h2{font-size:28px}
+}
+@media(max-width:520px){
+ .top-inner{display:block}
+ .top-right{margin-top:5px}
+ .header-inner{padding:14px}
+ .logo{width:52px;height:52px;font-size:24px}
+ .brand h1{font-size:17px}
+ .brand p{font-size:11px}
+ .services{grid-template-columns:1fr}
+ .search button{padding:0 14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+ <div class="top-inner">
+  <span>🇻🇳 CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</span>
+  <span class="top-right">Cổng thông tin điện tử • Trực tuyến</span>
+ </div>
+</div>
+
+<header class="header">
+ <div class="header-inner">
+  <div class="logo">★</div>
+  <div class="brand">
+   <h1>Cổng Thông Tin Điện Tử</h1>
+   <p>Hệ thống thông tin và dịch vụ công trực tuyến</p>
+  </div>
+ </div>
+</header>
+
+<nav class="nav">
+ <div class="nav-inner">
+  <a class="active" href="#">Trang chủ</a>
+  <a href="#dichvu">Dịch vụ</a>
+  <a href="#tintuc">Tin tức</a>
+  <a href="#thongbao">Thông báo</a>
+  <a href="#huongdan">Hướng dẫn</a>
+  <a href="#lienhe">Liên hệ</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="hero-inner">
+  <span class="badge">HỆ THỐNG THÔNG TIN ĐIỆN TỬ</span>
+  <h2>Tra cứu & Dịch vụ trực tuyến</h2>
+  <p>
+   Trung tâm truy cập nhanh các tiện ích tra cứu và thông tin hành chính.
+   Đây là giao diện demo phục vụ mục đích học tập và phát triển website.
+  </p>
+
+  <div class="search">
+   <input id="searchInput" placeholder="Tìm kiếm dịch vụ, thông tin, thủ tục...">
+   <button onclick="searchSite()">🔍 Tìm kiếm</button>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+
+ <div class="grid">
+
+  <section class="card" id="dichvu">
+   <div class="card-head">
+    <h3>Dịch vụ trực tuyến</h3>
+   </div>
+
+   <div class="card-body">
+    <div class="services">
+
+     <div class="service" onclick="openModal('CCCD')">
+      <div class="icon">🪪</div>
+      <h4>CCCD</h4>
+      <p>Tra cứu thông tin định danh — bản demo.</p>
+     </div>
+
+     <div class="service" onclick="openModal('BHYT')">
+      <div class="icon">🏥</div>
+      <h4>BHYT / BHXH</h4>
+      <p>Tra cứu thông tin bảo hiểm — bản demo.</p>
+     </div>
+
+     <div class="service" onclick="openModal('BANK')">
+      <div class="icon">🏦</div>
+      <h4>Ngân hàng</h4>
+      <p>Kiểm tra định dạng tài khoản ngân hàng.</p>
+     </div>
+
+     <div class="service" onclick="openModal('HO_SO')">
+      <div class="icon">📁</div>
+      <h4>Hồ sơ điện tử</h4>
+      <p>Quản lý hồ sơ mẫu trên thiết bị.</p>
+     </div>
+
+     <div class="service" onclick="openModal('THU_TUC')">
+      <div class="icon">📄</div>
+      <h4>Thủ tục hành chính</h4>
+      <p>Tìm kiếm thủ tục và hướng dẫn.</p>
+     </div>
+
+     <div class="service" onclick="openModal('CHECK')">
+      <div class="icon">🔎</div>
+      <h4>Tra cứu tổng hợp</h4>
+      <p>Truy cập nhanh các tiện ích hệ thống.</p>
+     </div>
+
+    </div>
+   </div>
+  </section>
+
+  <aside>
+
+   <section class="card" id="thongbao">
+    <div class="card-head">
+     <h3>Thông báo</h3>
+    </div>
+    <div class="card-body">
+     <div class="news">
+      <div class="news-item">
+       <b>Thông báo cập nhật hệ thống</b>
+       <span class="date">28/08/2026</span>
+      </div>
+      <div class="news-item">
+       <b>Hướng dẫn sử dụng dịch vụ trực tuyến</b>
+       <span class="date">27/08/2026</span>
+      </div>
+      <div class="news-item">
+       <b>Khuyến nghị bảo vệ thông tin cá nhân</b>
+       <span class="date">26/08/2026</span>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <br>
+
+   <section class="card">
+    <div class="card-head">
+     <h3>Thống kê</h3>
+    </div>
+    <div class="card-body">
+     <div class="stat">
+      <div class="stat-box">
+       <strong id="visits">1,284</strong>
+       <span>Lượt truy cập</span>
+      </div>
+      <div class="stat-box">
+       <strong>06</strong>
+       <span>Dịch vụ</span>
+      </div>
+      <div class="stat-box">
+       <strong>24/7</strong>
+       <span>Trực tuyến</span>
+      </div>
+      <div class="stat-box">
+       <strong>100%</strong>
+       <span>Responsive</span>
+      </div>
+     </div>
+    </div>
+   </section>
+
+  </aside>
+ </div>
+
+ <br>
+
+ <section class="card" id="tintuc">
+  <div class="card-head">
+   <h3>Tin tức & cập nhật</h3>
+  </div>
+  <div class="card-body">
+   <div class="news">
+    <div class="news-item">
+     <b>Hệ thống cổng thông tin điện tử được nâng cấp giao diện</b>
+     <span class="date">28/08/2026</span>
+    </div>
+    <div class="news-item">
+     <b>Tăng cường cảnh giác với website giả mạo và yêu cầu thông tin cá nhân</b>
+     <span class="date">27/08/2026</span>
+    </div>
+    <div class="news-item">
+     <b>Khuyến nghị không cung cấp OTP, mật khẩu hoặc mã xác thực cho người khác</b>
+     <span class="date">26/08/2026</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <br>
+
+ <section class="card" id="huongdan">
+  <div class="card-head">
+   <h3>Truy cập nhanh</h3>
+  </div>
+  <div class="quick">
+   <button onclick="showInfo('Hướng dẫn')">📘 Hướng dẫn sử dụng hệ thống</button>
+   <button onclick="showInfo('Bảo mật')">🔐 Khuyến nghị bảo mật thông tin</button>
+   <button onclick="showInfo('Dịch vụ')">⚙️ Danh sách dịch vụ trực tuyến</button>
+   <button onclick="showInfo('Hỗ trợ')">💬 Trung tâm hỗ trợ</button>
+  </div>
+ </section>
+
+</main>
+
+<footer id="lienhe">
+ <div class="footer-inner">
+
+  <div>
+   <h3>Cổng Thông Tin Điện Tử</h3>
+   <p>
+    Website giao diện mô phỏng phục vụ học tập, thử nghiệm
+    và phát triển web.
+   </p>
+   <p>
+    Không phải cổng thông tin chính thức của cơ quan nhà nước,
+    cơ quan BHXH/BHYT hoặc ngân hàng.
+   </p>
+  </div>
+
+  <div>
+   <h3>Liên kết</h3>
+   <ul>
+    <li>Trang chủ</li>
+    <li>Dịch vụ trực tuyến</li>
+    <li>Tin tức</li>
+    <li>Thông báo</li>
+   </ul>
+  </div>
+
+  <div>
+   <h3>Hỗ trợ</h3>
+   <ul>
+    <li>Bảo mật</li>
+    <li>Điều khoản</li>
+    <li>Hướng dẫn</li>
+    <li>Liên hệ</li>
+   </ul>
+  </div>
+
+ </div>
+
+ <div class="copyright">
+  © 2026 Cổng Thông Tin Điện Tử • DEMO WEBSITE
+ </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+ <div class="modal-box">
+
+  <div class="modal-head">
+   <b id="modalTitle">Dịch vụ</b>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+
+  <div class="form">
+
+   <div id="formContent"></div>
+
+   <div class="notice">
+    ⚠️ <b>Lưu ý:</b> Đây chỉ là giao diện mô phỏng.
+    Không nhập CCCD, số thẻ BHYT, mật khẩu ngân hàng,
+    OTP hoặc thông tin tài chính thật.
+   </div>
+
+  </div>
+ </div>
+</div>
+
+<script>
+const modal=document.getElementById("modal");
+const formContent=document.getElementById("formContent");
+const modalTitle=document.getElementById("modalTitle");
+
+function openModal(type){
+ modal.classList.add("show");
+
+ const data={
+  CCCD:{
+   title:"🪪 Tra cứu CCCD — Demo",
+   html:`
+    <label>Mã định danh mẫu</label>
+    <input id="demo1" placeholder="Ví dụ: DEMO-123456">
+    <button class="primary" onclick="demoResult('CCCD')">
+     Tra cứu mô phỏng
+    </button>`
+  },
+  BHYT:{
+   title:"🏥 Tra cứu BHYT / BHXH — Demo",
+   html:`
+    <label>Mã bảo hiểm mẫu</label>
+    <input id="demo1" placeholder="Nhập mã DEMO">
+    <button class="primary" onclick="demoResult('BHYT')">
+     Tra cứu mô phỏng
+    </button>`
+  },
+  BANK:{
+   title:"🏦 Kiểm tra tài khoản ngân hàng — Demo",
+   html:`
+    <label>Ngân hàng</label>
+    <select>
+     <option>Chọn ngân hàng</option>
+     <option>Vietcombank</option>
+     <option>BIDV</option>
+     <option>VietinBank</option>
+     <option>MB</option>
+     <option>ACB</option>
+    </select>
+
+    <label>Số tài khoản mẫu</label>
+    <input id="demo1" placeholder="DEMO123456">
+
+    <button class="primary" onclick="demoResult('BANK')">
+     Kiểm tra mô phỏng
+    </button>`
+  },
+  HO_SO:{
+   title:"📁 Hồ sơ điện tử — Demo",
+   html:`
+    <label>Mã hồ sơ</label>
+    <input id="demo1" placeholder="HS-DEMO-001">
+    <button class="primary" onclick="demoResult('HO_SO')">
+     Kiểm tra trạng thái
+    </button>`
+  },
+  THU_TUC:{
+   title:"📄 Thủ tục hành chính",
+   html:`
+    <label>Tìm thủ tục</label>
+    <input id="demo1" placeholder="Nhập tên thủ tục...">
+    <button class="primary" onclick="demoResult('THU_TUC')">
+     Tìm kiếm
+    </button>`
+  },
+  CHECK:{
+   title:"🔎 Tra cứu tổng hợp",
+   html:`
+    <p style="line-height:1.7;color:#555">
+     Chọn một dịch vụ bên ngoài trang chủ để bắt đầu
+     tra cứu mô phỏng.
+    </p>
+    <button class="primary" onclick="closeModal()">
+     Đóng
+    </button>`
+  }
+ };
+
+ modalTitle.innerHTML=data[type].title;
+ formContent.innerHTML=data[type].html;
+}
+
+function closeModal(){
+ modal.classList.remove("show");
+}
+
+function demoResult(type){
+ const names={
+  CCCD:"CCCD",
+  BHYT:"BHYT/BHXH",
+  BANK:"ngân hàng",
+  HO_SO:"hồ sơ",
+  THU_TUC:"thủ tục"
+ };
+
+ formContent.innerHTML=`
+  <div style="text-align:center;padding:15px">
+   <div style="font-size:50px">✓</div>
+   <h3 style="margin:10px 0;color:#b40000">
+    Tra cứu mô phỏng thành công
+   </h3>
+   <p style="line-height:1.7;color:#666">
+    Đây là dữ liệu DEMO của chức năng ${names[type]}.
+    Website không kết nối tới cơ sở dữ liệu thật.
+   </p>
+   <button class="primary" onclick="closeModal()">
+    Hoàn tất
+   </button>
+  </div>`;
+}
+
+function showInfo(type){
+ alert(type+": Chức năng demo đang hoạt động.");
+}
+
+function searchSite(){
+ const q=document.getElementById("searchInput").value.trim();
+
+ if(!q){
+  alert("Vui lòng nhập nội dung cần tìm.");
+  return;
+ }
+
+ alert("🔎 Tìm kiếm DEMO: "+q);
+}
+
+document.getElementById("searchInput")
+ .addEventListener("keydown",e=>{
+  if(e.key==="Enter") searchSite();
+ });
+
+modal.addEventListener("click",e=>{
+ if(e.target===modal) closeModal();
+ });
+
+/* Demo counter */
+let visits=1284;
+if(localStorage.getItem("demoVisits")){
+ visits=Number(localStorage.getItem("demoVisits"));
+}
+visits++;
+localStorage.setItem("demoVisits",visits);
+document.getElementById("visits").textContent=
+ visits.toLocaleString("vi-VN");
+</script>
+
+</body>
+    </html>
